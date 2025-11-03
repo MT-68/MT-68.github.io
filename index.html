@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MT68</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Dark background and subtle texture */
+            background-color: #0d1117; 
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* Custom glow effect for the CTA button */
+        .cta-glow {
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.7), 0 0 5px rgba(14, 165, 233, 0.5);
+            transition: all 0.3s ease;
+        }
+        .cta-glow:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.9), 0 0 10px rgba(59, 130, 246, 0.7);
+        }
+
+        /* Custom scrollbar for game carousels */
+        .scroll-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #0ea5e9; /* Neon Blue */
+            border-radius: 3px;
+        }
+        .scroll-container::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Header (Sticky) -->
+    <header class="sticky top-0 z-50 bg-[#171a21]/95 backdrop-blur-sm shadow-xl border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Site Name -->
+                <div class="flex-shrink-0">
+                    <span class="text-3xl font-extrabold text-sky-400 tracking-wider">
+                        MT<span class="text-white">68</span> <!-- UPDATED VISIBLE LOGO -->
+                    </span>
+                </div>
+                
+                <!-- Desktop Links -->
+                <nav class="hidden md:flex md:space-x-8 items-center">
+                    <a href="#" class="text-gray-300 hover:text-sky-400 transition duration-150 font-medium">Home</a>
+                    <a href="#all-games" class="text-gray-300 hover:text-sky-400 transition duration-150 font-medium">All Games</a>
+                    <a href="#dev-log" class="text-gray-300 hover:text-sky-400 transition duration-150 font-medium">About / Dev Log</a>
+                    <!-- Utility: Search & Profile -->
+                    <div class="relative ml-4">
+                        <input type="text" placeholder="Search..." class="bg-gray-700 text-white rounded-full py-1 px-4 text-sm focus:ring-sky-400 focus:border-sky-400 transition duration-150 border-transparent focus:ring-2 focus:outline-none w-32 md:w-40">
+                    </div>
+                    <button class="ml-4 p-2 text-gray-300 hover:text-sky-400 transition duration-150 rounded-full">
+                        <!-- User icon placeholder (Lucide icon equivalent) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-400 transition duration-150">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Collapsed by default) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-[#171a21] pb-3 space-y-1 sm:px-3 border-t border-gray-700">
+            <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-sky-400 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Home</a>
+            <a href="#all-games" class="text-gray-300 hover:bg-gray-700 hover:text-sky-400 block px-3 py-2 rounded-md text-base font-medium transition duration-150">All Games</a>
+            <a href="#dev-log" class="text-gray-300 hover:bg-gray-700 hover:text-sky-400 block px-3 py-2 rounded-md text-base font-medium transition duration-150">About / Dev Log</a>
+            <div class="px-3 pt-2">
+                <input type="text" placeholder="Search games..." class="w-full bg-gray-700 text-white rounded-lg py-2 px-4 text-sm focus:ring-sky-400 focus:border-sky-400 border-transparent focus:ring-2 focus:outline-none">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+
+        <!-- III. Homepage: Hero Section (Featured Game) -->
+        <section class="mb-16">
+            <div class="relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl h-96 md:h-[500px] flex items-center justify-center p-6" 
+                style="background-image: url('https://placehold.co/1280x500/1e293b/94a3b8?text=FEATURED+GAME+BANNER'); background-size: cover; background-position: center;">
+                
+                <!-- Dark Overlay for Readability -->
+                <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+                
+                <!-- Content -->
+                <div class="relative z-10 text-center max-w-2xl">
+                    <p class="text-sky-400 text-lg font-semibold uppercase mb-2 tracking-widest">New Release</p>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                        Astro Runner
+                    </h1>
+                    <p class="text-gray-300 text-xl md:text-2xl mb-10">
+                        A fast-paced, neon-drenched sci-fi platformer.
+                    </p>
+                    
+                    <!-- CTA Button with Glow -->
+                    <button class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-4 px-10 rounded-xl text-lg uppercase transition transform hover:scale-[1.03] cta-glow">
+                        Play Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- III. Homepage: Game Discovery Sections -->
+        
+        <!-- New Releases Carousel -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-white border-l-4 border-sky-400 pl-4">🔥 New Releases</h2>
+            <div class="flex space-x-6 pb-4 overflow-x-auto scroll-container">
+                <!-- Game Card 1 -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-sky-400/30 duration-300 cursor-pointer group">
+                        <!-- Thumbnail (16:9 Aspect Ratio) -->
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <img src="https://placehold.co/640x360/1f2937/d1d5db?text=Game+A" alt="Game A Thumbnail" class="w-full h-full object-cover">
+                            <!-- Play Icon Overlay -->
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">Galactic Drift</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 4.8</span> (98k Plays)</span>
+                                <span class="bg-sky-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">Arcade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Game Card 2 (Repeat structure for 4-6 cards) -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-sky-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <img src="https://placehold.co/640x360/334155/e2e8f0?text=Game+B" alt="Game B Thumbnail" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">Puzzle Tower</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 4.5</span> (50k Plays)</span>
+                                <span class="bg-indigo-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">Puzzle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Game Card 3 -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-sky-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <img src="https://placehold.co/640x360/292524/fde047?text=Game+C" alt="Game C Thumbnail" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">The Lost Key</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 4.9</span> (12k Plays)</span>
+                                <span class="bg-red-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">Adventure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Game Card 4 (Placeholder) -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-sky-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">Upcoming Title</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span>Coming Soon</span>
+                                <span class="bg-gray-500 text-xs text-white px-2 py-0.5 rounded-full font-medium">Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Rated / Popular Carousel -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-white border-l-4 border-yellow-400 pl-4">⭐ Top Rated Games</h2>
+            <div class="flex space-x-6 pb-4 overflow-x-auto scroll-container">
+                <!-- Use same Game Card structure, just demonstrating a different section -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-yellow-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <img src="https://placehold.co/640x360/34d399/111827?text=BEST+SELLER" alt="Top Rated Game 1" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">Zen Garden Builder</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 5.0</span> (200k Plays)</span>
+                                <span class="bg-emerald-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">Relaxing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Placeholder card 2 -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-yellow-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">Pixel Quest</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 4.7</span> (150k Plays)</span>
+                                <span class="bg-purple-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">RPG</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Placeholder card 3 -->
+                <div class="flex-shrink-0 w-64 md:w-80">
+                    <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg transition transform hover:scale-[1.02] hover:shadow-yellow-400/30 duration-300 cursor-pointer group">
+                        <div class="w-full aspect-[16/9] bg-gray-700 flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-white truncate">High Score Havoc</h3>
+                            <div class="flex justify-between items-center mt-2 text-sm text-gray-400">
+                                <span><span class="text-yellow-400">★ 4.6</span> (90k Plays)</span>
+                                <span class="bg-pink-600 text-xs text-white px-2 py-0.5 rounded-full font-medium">Action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse by Category (Grid) -->
+        <section class="mb-12" id="all-games">
+            <h2 class="text-3xl font-bold mb-6 text-white border-l-4 border-white pl-4">🎮 Browse Categories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="#" class="block bg-gray-800 hover:bg-sky-600/20 p-6 rounded-xl shadow-lg border border-gray-700 transition duration-300 text-center group">
+                    <p class="text-4xl mb-2 text-sky-400 group-hover:text-sky-300">⚔️</p>
+                    <h3 class="text-xl font-semibold text-white">Action</h3>
+                    <p class="text-sm text-gray-400">(4 Games)</p>
+                </a>
+                <a href="#" class="block bg-gray-800 hover:bg-sky-600/20 p-6 rounded-xl shadow-lg border border-gray-700 transition duration-300 text-center group">
+                    <p class="text-4xl mb-2 text-sky-400 group-hover:text-sky-300">🧩</p>
+                    <h3 class="text-xl font-semibold text-white">Puzzle</h3>
+                    <p class="text-sm text-gray-400">(6 Games)</p>
+                </a>
+                <a href="#" class="block bg-gray-800 hover:bg-sky-600/20 p-6 rounded-xl shadow-lg border border-gray-700 transition duration-300 text-center group">
+                    <p class="text-4xl mb-2 text-sky-400 group-hover:text-sky-300">🚀</p>
+                    <h3 class="text-xl font-semibold text-white">Arcade</h3>
+                    <p class="text-sm text-gray-400">(3 Games)</p>
+                </a>
+                <a href="#" class="block bg-gray-800 hover:bg-sky-600/20 p-6 rounded-xl shadow-lg border border-gray-700 transition duration-300 text-center group">
+                    <p class="text-4xl mb-2 text-sky-400 group-hover:text-sky-300">🗺️</p>
+                    <h3 class="text-xl font-semibold text-white">Adventure</h3>
+                    <p class="text-sm text-gray-400">(2 Games)</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="#" class="text-gray-400 hover:text-sky-400 transition duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.4 3 6c2.4 2.1 5.4 3.2 8.5 3.3-1.6-4.2 4-6.6 7.4-4.7 1.4-.4 2.8-.8 4-1.2z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-sky-400 transition duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3 5.07 5.07 0 0 0 16 6.3c-2.42-.56-5.83.56-8.25 0A5.42 5.42 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8c0 5.45 3.3 6.64 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
+            </div>
+            <p class="text-gray-500 text-sm">
+                &copy; 2025 MT68 Portal. All rights reserved. <!-- UPDATED FOOTER TEXT -->
+            </p>
+            <div class="mt-2 text-sm space-x-4">
+                <a href="#" class="text-gray-500 hover:text-sky-400">Privacy Policy</a>
+                <a href="#" class="text-gray-500 hover:text-sky-400">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.getElementById('menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            // Toggle the 'hidden' class to show/hide the menu
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
